@@ -5,9 +5,15 @@
 * NYI: Non-English language support, but there is some rudimentary localization support in the parser's number handling.
 * NYI: speed and memory optimization. No testing has been done so far.
 * NYI: Perfect backwards compatibility with TimeSpan.Parser. It's pretty close.
-* NYI: unusual SI prefixes (e.g. kiloseconds or megadays)
-* NYI: Numbers as words (e.g. "five minutes", "one second", "an hour")
-* NYI: [ISO 8601 time interval ](https://en.wikipedia.org/wiki/ISO_8601#Time_intervals) support
+* NYI: parse uncommon SI units/prefixes like decaseconds, kiloseconds, megaseconds, gigaseconds, megadays, etc (Note: already parses microsecond to picoseconds)
+* NYI: parse numbers as words (e.g. "five minutes", "one second", "an hour", "500 trillion nanoseconds", "half a day") <!-- FutureEnglishDehumanizeWordsTest, FutureWildSeenTests -->
+* NYI: parse [ISO 8601 time interval](https://en.wikipedia.org/wiki/ISO_8601#Time_intervals) support e.g. `P0DT2H30M`
+* NYI: parse key:value pairs, e.g. "`minutes:30, seconds:10`" or "`minutes=30`"
+* NYI: parse number+format "`5:10 [mm:ss]`" 
+* NYI: throw an exception on slash, e.g. `20/sec`
+* NYI: parse fractional units: 1/2 hour
+* ~~NYI:~~ explicitly accept slashy and parensy plurals, e.g. `20 sec/s` or `2 second(s)` — already works fine, but could be explicit for use with future strict parsing modes
+* NYI: parse 0 frames (video editing) `「00:00:00;00」NTSC`
 
 PRs welcome for any of these missing features.
 
@@ -17,7 +23,7 @@ PRs welcome for any of these missing features.
 * TODO: Internationalization — Cover all the cultures which TimeSpan.Parse() does. Should be straight forward as there's only small variations: the decimal separator in the seconds, which can be a period (.) or comma (,) or slash (/); and the separator between the days and hours: a period (.) in the common "c" format, and a colon (:) in all others. However, we support more than just TimeSpan.Parse()'s input. [note: Even if the localization is set to French (comma decimal seprator in the seconds), the "common" format should still parse successfully. This is the main thing missing for i18n right now.]
 * TODO: Full tests with coverage for all parser settings (and get them all to pass)
 * TODO: Better handling of unknown text tokens in the input (largely ignored currently)
-* TODO: make UnitTests use the default localization (for when localization is complete)
+* TODO: make UnitTests use the invariant localization (for when localization is complete)
 
 **Blue Sky Features**
 Anything in this list is verging on being out-of-scope for the project.
