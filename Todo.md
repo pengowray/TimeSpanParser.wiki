@@ -1,17 +1,17 @@
 # TODO
 
 **"Not Yet Implemented" (NYI) and "Out of Scope" (OoS) features**
-* NYI: Ambiguous units—namely months and years—as they cannot be unambiguously translated into days or seconds so would require special options for how to handle them, at least one of which would entail relative time support. So not adding support unless all the options for handling months and years are available.
+* NYI: Ambiguous units—namely months and years—as they cannot be unambiguously translated into days or seconds so would require special options for how to handle them, at least one of which would entail relative time support.
 * NYI: Non-English language support, but there is some rudimentary localization support in the parser's number handling.
 * NYI: speed and memory optimization. No testing has been done so far.
 * NYI: Perfect backwards compatibility with TimeSpan.Parser. It's pretty close.
-* NYI: parse uncommon SI units/prefixes like decaseconds, kiloseconds, megaseconds, gigaseconds, megadays, etc (Note: already parses microsecond to picoseconds)
+* NYI: parse uncommon SI units/prefixes like decaseconds, kiloseconds, megaseconds, gigaseconds, megadays, etc (Note: already parses milliseconds to picoseconds)
 * NYI: parse numbers as words (e.g. "five minutes", "one second", "an hour", "500 trillion nanoseconds", "half a day") <!-- FutureEnglishDehumanizeWordsTest, FutureWildSeenTests -->
 * NYI: parse [ISO 8601 time interval](https://en.wikipedia.org/wiki/ISO_8601#Time_intervals) support e.g. `P0DT2H30M`
 * NYI: parse key:value pairs, e.g. "`minutes:30, seconds:10`" or "`minutes=30`"
 * NYI: parse number+format "`5:10 [mm:ss]`" 
 * NYI: throw an exception on slash, e.g. `20/sec`
-* NYI: parse fractional units: 1/2 hour
+* NYI: parse fractional units: `1/2 hour`, `½ minute`
 * ~~NYI:~~ explicitly accept slashy and parensy plurals, e.g. `20 sec/s` or `2 second(s)` — already works fine, but could be explicit for use with future strict parsing modes
 * NYI: parse 0 frames (video editing) `「00:00:00;00」NTSC`
 
@@ -29,8 +29,8 @@ PRs welcome for any of these missing features.
 Anything in this list is verging on being out-of-scope for the project.
 
 * Relative time support — e.g. "until next thursday" is not supported and currently no plans to add support. See [nChronic](https://github.com/robertwilczynski/nChronic/) and Microsoft LUIS if you need this now.
-* Parse languages other than English. e.g. Support [Humanizer resx](https://github.com/Humanizr/Humanizer/tree/master/src/Humanizer/Properties) and/or [CLDR](http://cldr.unicode.org/translation/)
+* Parse languages other than English. e.g. Support for [Humanizer resx](https://github.com/Humanizr/Humanizer/tree/master/src/Humanizer/Properties) and/or [CLDR](http://cldr.unicode.org/translation/)
 * Find TimeSpans within a larger text and return their locations
 * Output anything other than a `TimeSpan`. e.g. integer seconds, nanoseconds, or [flicks](https://en.wikipedia.org/wiki/Flick_(time)) (let me know if you have a usage case that would require something other than `TimeSpan` output)
-* Stable parsing. While still in development, TimeSpanParser is not guaranteed to have identical behavior between versions. Options may change too. [TODO: a best-practice guide]
+* Stable parsing. While still in development, TimeSpanParser is not guaranteed to have identical behavior between versions. Options may change too. In particular, `TimeSpanParserOptions` is evolving. [TODO: a best-practice guide]
 * Literal timespan declarations. Although you can do it easily, TimeSpanParser is not designed for parsing timespan declarations embedded in your code, but rather for parsing user input. You may prefer to use the built-in static methods from TimeSpan if you just want to include a timespan in your code.
