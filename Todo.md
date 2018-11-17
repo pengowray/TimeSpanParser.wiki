@@ -18,8 +18,7 @@
 PRs welcome for any of these missing features.
 
 **Road map (short/medium term)**
-* TODO: Raise identical exceptions to TimeSpan.Parse(), and do it in identical scenarios. (e.g. Overflow for timespans which are just the right amount smaller than the tick size)
-
+* ~~TODO: Raise identical exceptions to TimeSpan.Parse(), and do it in identical scenarios. (e.g. Overflow for timespans which are just the right amount smaller than the tick size)~~ See: [[underflow]]
 * TODO: Internationalization — Cover all the cultures which TimeSpan.Parse() does. Should be straight forward as there's only small variations: the decimal separator in the seconds, which can be a period (.) or comma (,) or slash (/); and the separator between the days and hours: a period (.) in the common "c" format, and a colon (:) in all others. However, we support more than just TimeSpan.Parse()'s input. [note: Even if the localization is set to French (comma decimal seprator in the seconds), the "common" format should still parse successfully. This is the main thing missing for i18n right now.]
 * TODO: Full tests with coverage for all parser settings (and get them all to pass)
 * TODO: Better handling of unknown text tokens in the input (largely ignored currently)
