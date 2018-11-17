@@ -1,12 +1,18 @@
-.NET's Built-in `TimeSpan.Parse()` has been causing me grief. I've been testing TimeSpanParser's output against it, only to find my results are fine, while Microsoft's `TimeSpan.Parse()` acts erratically. It's all from numbers that are too small. These are called _overflows_, which is the term I'll use here, even if they really ought to be called _underflows_. At first I thought Microsoft was simply rounding up these small numbers, but that turns out not to be the case.
+.NET's Built-in `TimeSpan.Parse()` has been causing me grief. I've been testing TimeSpanParser's output against it, only to find my results are fine, while Microsoft's `TimeSpan.Parse()` acts erratically. It's all from numbers that are too small. These are called _overflows_, which is the term I'll use here, even if they really ought to be called _underflows_. 
 
-When _seconds_ reaches 8 decimal places, e.g. `TimeSpan.Parse("0:00:00.00000001")`, it means you're trying to parse a number where the precision has dropped to less than the 100 nanosecond tick which `TimeSpan` stores its numbers, and so an `OverflowException` should be thrown. But Microsoft only starts throwing exceptions around 9 decimal places. At 8 it acts very oddly, inconsistently, and incorrectly. The documented behavior is to throw an `OverflowException` for all these cases, but instead incorrect results are given.
+At first I thought Microsoft was simply rounding up these small numbers, and I had hopes of reverse engineering this mysterious rounding algorithm, as seen in this now-retired to-do list item:
+
+> * TODO: Raise identical exceptions to TimeSpan.Parse(), and do it in identical scenarios. (e.g. Overflow timespans which are just the right amount smaller than the tick size) 
+
+But this turns out to be impossible or, at least, undesirable.
+
+So what's the problem? When you try to parse a very small time period, that is, when the seconds reaches 8 decimal places, e.g. `TimeSpan.Parse("0:00:00.00000001")`, it means you're trying to parse a number where the precision has dropped to less than the 100 nanosecond ticks which `TimeSpan` stores its numbers, and so an `OverflowException` should be thrown. But Microsoft only starts throwing exceptions around 9 decimal places. At 8 it acts very oddly, inconsistently, and incorrectly. The documented behavior is to throw an `OverflowException` for all these cases, but instead incorrect results are given.
 
 Some highlights:
 
-* `TimeSpan.Parse("0:00:00.0000005").Ticks;`  // this is 5 ticks. This returns 5. Well done. ✔️✔️✔️✔️✔️
+* `TimeSpan.Parse("0:00:00.0000005").Ticks;`  // this is 5 ticks given in 7 decimal places. This returns 5. Well done, Microsoft. ✔️✔️✔️✔️✔️
 * `TimeSpan.Parse("0:00:00.00000050").Ticks;` // this is also 5 ticks. Microsoft returns 50. ❌ 
-* `TimeSpan.Parse("0:00:00.00000055").Ticks;` // this ought to be 5.5 ticks, but Microsoft gives us 55 ❌ 
+* `TimeSpan.Parse("0:00:00.00000055").Ticks;` // this ought to be 5.5 ticks. Round up or round down? Neither: Microsoft gives us 55 ❌ 
 * `TimeSpan.Parse("0:00:00.00000000");`       // could be exactly equal to`TimeSpan.zero`, but this time you'll get thrown an `OverflowException` 🙄 
 * `TimeSpan.Parse("0:00:00.00000099").Ticks;` // Why does this number in particular throw an `OverflowException`? 🤷
 
