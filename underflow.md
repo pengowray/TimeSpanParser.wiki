@@ -6,7 +6,7 @@ At first I thought Microsoft was simply rounding up these small numbers, and I h
 
 But this turns out to be impossible or, at least, undesirable.
 
-So what's the problem? When you try to parse a very small time period, that is, when the seconds reaches 8 decimal places, e.g. `TimeSpan.Parse("0:00:00.00000001")`, it means you're trying to parse a number where the precision has dropped to less than the 100 nanosecond ticks which `TimeSpan` stores its numbers, and so an `OverflowException` should be thrown. But Microsoft only starts throwing exceptions around 9 decimal places. At 8 it acts very oddly, inconsistently, and incorrectly. The documented behavior is to throw an `OverflowException` for all these cases, but instead incorrect results are given.
+So what's the problem? When you try to parse a very small time period, that is, when the seconds reaches 8 decimal places, e.g. `TimeSpan.Parse("0:00:00.00000001")`, it means you're trying to parse a number where the precision has dropped to less than the 100-nanosecond ticks which `TimeSpan` stores its numbers, and so an `OverflowException` should be thrown. But Microsoft only starts throwing exceptions around 9 decimal places. At 8 it acts very oddly, inconsistently, and incorrectly. The documented behavior is to throw an `OverflowException` for all these cases, but instead incorrect results are given.
 
 Some highlights:
 
@@ -16,9 +16,15 @@ Some highlights:
 * `TimeSpan.Parse("0:00:00.00000000");`       // could be exactly equal to`TimeSpan.zero`, but this time you'll get thrown an `OverflowException` 🙄 
 * `TimeSpan.Parse("0:00:00.00000099").Ticks;` // Why does this number in particular throw an `OverflowException`? 🤷
 
-## Results dump
+# See also 
 
-Later, I'll write up some proper test cases to document this in code, but for now I'm going to dump these results here:
+* [NotWrittenHereUnderflowWeirdnessTests.cs](https://github.com/quole/TimeSpanParser/blob/master/TimeParser.Tests/NotWrittenHereUnderflowWeirdnessTests.cs) — A short test method. A slightly expanded, executable version of the above with lots of comments so you can verify the bug.
+* Microsoft source code: [timespan.cs](https://referencesource.microsoft.com/#mscorlib/system/timespan.cs), [timespanparse.cs](https://referencesource.microsoft.com/#mscorlib/system/globalization/timespanparse.cs), [timespanformat.cs](https://referencesource.microsoft.com/#mscorlib/system/globalization/timespanformat.cs). — I will make no comment on this code or its style. <!-- Hopefully Microsoft don't try to sue me now I've admitting to looking at their code. (They're not like that any more, right?) -->
+* [C# TimeSpan.Parse invalid format returns incorrect value instead of exception](https://stackoverflow.com/questions/11157750/c-sharp-timespan-parse-invalid-format-returns-incorrect-value-instead-of-excepti) — `TimeSpan.Parse("23:00:00")` returns 23 hours. `TimeSpan.Parse("24:00:00")` returns 24 days!
+* [Parse/Parse bug](https://github.com/moment/moment/issues/967) — completely unrelated bug in momentjs [todo: test against these cases]
+* [Why does N'ko use 3 decimal places?](https://stackoverflow.com/questions/49807906/why-does-nko-use-3-decimal-places-for-displaying-fixed-point-f-numbers-whil)
+
+# Results dump
 
 ```
 TimeSpan.Parse("0:00:00.00000000"); // OverflowException due to zeroes. 0 d.p. + 8 zeroes. (Could have returned 0)
@@ -122,9 +128,3 @@ TimeSpan.Parse("0:00:00.00000098").Ticks; // == 98 but should give 9
 TimeSpan.Parse("0:00:00.00000099").Ticks; // OverflowException, but could have returned 9
 ```
 
-# See also 
-
-* Microsoft source code: [timespan.cs](https://referencesource.microsoft.com/#mscorlib/system/timespan.cs), [timespanparse.cs](https://referencesource.microsoft.com/#mscorlib/system/globalization/timespanparse.cs), [timespanformat.cs](https://referencesource.microsoft.com/#mscorlib/system/globalization/timespanformat.cs). <!-- Hopefully Microsoft don't try to sue me now I've admitting to looking at their code. (They're not like that any more, right?) -->
-* [C# TimeSpan.Parse invalid format returns incorrect value instead of exception](https://stackoverflow.com/questions/11157750/c-sharp-timespan-parse-invalid-format-returns-incorrect-value-instead-of-excepti) — `TimeSpan.Parse("23:00:00")` returns 23 hours. `TimeSpan.Parse("24:00:00")` returns 24 days!
-* [Parse/Parse bug](https://github.com/moment/moment/issues/967) — completely unrelated bug in momentjs [todo: test against these cases]
-* [Why does N'ko use 3 decimal places?](https://stackoverflow.com/questions/49807906/why-does-nko-use-3-decimal-places-for-displaying-fixed-point-f-numbers-whil)
