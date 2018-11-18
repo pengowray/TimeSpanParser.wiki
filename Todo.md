@@ -14,6 +14,7 @@
 * NYI: parse fractional units: `1/2 hour`, `½ minute`
 * ~~NYI:~~ explicitly accept slashy and parensy plurals, e.g. `20 sec/s` or `2 second(s)` — already works fine, but could be explicit for use with future strict parsing modes
 * NYI: parse 0 frames (video editing) `「00:00:00;00」NTSC`
+* honor `DateTimeFormat.MaxSecondsFractionDigits` ?
 
 PRs welcome for any of these missing features.
 
