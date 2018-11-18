@@ -11,9 +11,9 @@ So what's the problem? When you try to parse a very small time period, that is, 
 Some highlights:
 
 * `TimeSpan.Parse("0:00:00.0000005").Ticks;`  // this is 5 ticks given in 7 decimal places. This returns 5. Well done, Microsoft. ✔️✔️✔️✔️✔️
-* `TimeSpan.Parse("0:00:00.00000050").Ticks;` // this is also 5 ticks. Microsoft returns 50. ❌ 
+* `TimeSpan.Parse("0:00:00.00000050").Ticks;` // this should also be 5 ticks. Microsoft counts 50. ❌ 
 * `TimeSpan.Parse("0:00:00.00000055").Ticks;` // this ought to be 5.5 ticks. Round up or round down? Neither: Microsoft gives us 55 ❌ 
-* `TimeSpan.Parse("0:00:00.00000000");`       // could be exactly equal to`TimeSpan.zero`, but this time you'll get thrown an `OverflowException` 🙄 
+* `TimeSpan.Parse("0:00:00.00000000");`       // same length as the previous one. Could be exactly equal to`TimeSpan.zero`, but this time you'll get thrown an `OverflowException` 🙄 
 * `TimeSpan.Parse("0:00:00.00000099").Ticks;` // Why does this number in particular throw an `OverflowException`? 🤷
 
 # See also 
