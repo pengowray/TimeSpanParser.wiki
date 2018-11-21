@@ -38,6 +38,7 @@ TimeSpan.Parse("0:00:00.00000005").Ticks; // == 5 but should give 0
 TimeSpan.Parse("0:00:00.00000006").Ticks; // == 6 but should give 0
 TimeSpan.Parse("0:00:00.00000007").Ticks; // == 7 but should give 0
 TimeSpan.Parse("0:00:00.00000008").Ticks; // == 8 but should give 0
+TimeSpan.Parse("0:00:00.00000009"); // OverflowException
 TimeSpan.Parse("0:00:00.00000010").Ticks; // == 10 but should give 1
 TimeSpan.Parse("0:00:00.00000011").Ticks; // == 11 but should give 1
 TimeSpan.Parse("0:00:00.00000012").Ticks; // == 12 but should give 1
