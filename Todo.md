@@ -37,6 +37,7 @@ nanoseconds (as used by [protobuff](https://github.com/protocolbuffers/protobuf/
 a [moment.duration](http://momentjs.com/docs/#/durations/creating/) (months + milliseconds), 
 a [NodaTime.](https://nodatime.org/2.4.x/api/NodaTime.Period.html)[Period](https://github.com/nodatime/nodatime/blob/master/src/NodaTime/Period.cs) (4 ints + 6 longs), 
 a [Python timedelta object](https://docs.python.org/3/library/datetime.html#timedelta-objects) (days, seconds, microseconds),
+a [Swift TimeInterval](https://developer.apple.com/documentation/foundation/timeinterval) (seconds in a [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)),
 or a [std::chrono::duration](https://en.cppreference.com/w/cpp/chrono/duration) (ticks stored in generic type which can contain any numeric type and any ratio of seconds-per-ticks)
 — create an issue if you have a usage case that would require something other than `TimeSpan` output, or think TimeSpanParser should roll its own (with nanoseconds, months, and a flag for leap second handling).
 * Stable parsing. While still in development, TimeSpanParser is not guaranteed to have identical behavior between versions. Options may change too. In particular, `TimeSpanParserOptions` is evolving. [TODO: a best-practice guide]
