@@ -20,7 +20,7 @@ PRs welcome for any of these missing features.
 
 **Road map (short/medium term)**
 * ~~TODO: Raise identical exceptions to TimeSpan.Parse(), and do it in identical scenarios. (e.g. Overflow for timespans which are just the right amount smaller than the tick size)~~ See: [[underflow]]
-* TODO: Internationalization — Cover all the cultures which TimeSpan.Parse() does. Should be straight forward as there's only small variations: the decimal separator in the seconds, which can be a period (.) or comma (,) or slash (/); and the separator between the days and hours: a period (.) in the common "c" format, and a colon (:) in all others. However, we support more than just TimeSpan.Parse()'s input. [note: Even if the localization is set to French (comma decimal seprator in the seconds), the "common" format should still parse successfully. This is the main thing missing for i18n right now.]
+* TODO: Internationalization — Cover all the cultures which TimeSpan.Parse() does. Should be straight forward as there's only small variations: the decimal separator in the seconds, which can be a period (.) or comma (,) or slash (/); and the separator between the days and hours: a period (.) in the common "c" format, and a colon (:) in all others. However, we support more than just TimeSpan.Parse()'s input. [note: Even if the localization is set to French (comma decimal separator in the seconds), the "common" format should still parse successfully. This is the main thing missing for i18n right now.]
 * TODO: Full tests with coverage for all parser settings (and get them all to pass)
 * TODO: Better handling of unknown text tokens in the input (largely ignored currently)
 * TODO: make UnitTests use the invariant localization (for when localization is complete)
@@ -39,6 +39,6 @@ a [NodaTime.](https://nodatime.org/2.4.x/api/NodaTime.Period.html)[Period](https
 a [Python timedelta object](https://docs.python.org/3/library/datetime.html#timedelta-objects) (days, seconds, microseconds),
 a [Swift TimeInterval](https://developer.apple.com/documentation/foundation/timeinterval) (seconds in a [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)),
 or a [std::chrono::duration](https://en.cppreference.com/w/cpp/chrono/duration) (a class template which lets you count in any time interval imaginable as long as it's seconds)
-— create an issue if you have a usage case that would require something other than `TimeSpan` output, or think TimeSpanParser should roll its own (with nanoseconds, months, and a flag for leap second handling).
+— create an issue if you have a usage case that would require something other than `TimeSpan` output, or think TimeSpanParser should roll its own (with nanoseconds, calendar-seconds, and months).
 * Stable parsing. While still in development, TimeSpanParser is not guaranteed to have identical behavior between versions. Options may change too. In particular, `TimeSpanParserOptions` is evolving. [TODO: a best-practice guide]
 * Literal timespan declarations. Although you can do it easily, TimeSpanParser is not designed for parsing timespan declarations embedded in your code, but rather for parsing user input. You may prefer to use the built-in static methods from TimeSpan if you just want to include a timespan in your code.
