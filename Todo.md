@@ -32,13 +32,15 @@ Anything in this list is verging on being out-of-scope for the project.
 * Parse languages other than English. e.g. Support for [Humanizer resx](https://github.com/Humanizr/Humanizer/tree/master/src/Humanizer/Properties) and/or [CLDR](http://cldr.unicode.org/translation/)
 * Find TimeSpans within a larger text and return their locations
 * Output anything other than a `TimeSpan`. e.g. integer seconds, 
-nanoseconds (as used by [protobuff](https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/timestamp.proto) and [golang](https://github.com/golang/go/issues/18935) and [this thing](https://github.com/fluentassertions/fluentassertions/pull/669/files)), 
+nanoseconds (as used by [protobuff](https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/timestamp.proto), [golang](https://github.com/golang/go/issues/18935), [NodaTime.Duration](https://nodatime.org/2.4.x/api/NodaTime.Duration.html) and [this thing](https://github.com/fluentassertions/fluentassertions/pull/669/files)), 
 [flicks](https://en.wikipedia.org/wiki/Flick_(time)), 
 a [moment.duration](http://momentjs.com/docs/#/durations/creating/) (months + milliseconds), 
 a [NodaTime.](https://nodatime.org/2.4.x/api/NodaTime.Period.html)[Period](https://github.com/nodatime/nodatime/blob/master/src/NodaTime/Period.cs) (4 ints + 6 longs), 
 a [Python timedelta object](https://docs.python.org/3/library/datetime.html#timedelta-objects) (days, seconds, microseconds),
 a [Swift TimeInterval](https://developer.apple.com/documentation/foundation/timeinterval) (seconds in a [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)),
-or a [std::chrono::duration](https://en.cppreference.com/w/cpp/chrono/duration) (a class template which lets you count in any time interval imaginable as long as it's seconds)
-— create an issue if you have a usage case that would require something other than `TimeSpan` output, or think TimeSpanParser should roll its own (with nanoseconds, calendar-seconds, and months).
+a [Rust duration](https://github.com/nox/rust-rfcs/blob/master/text/1040-duration-reform.md) (seconds + nanoseconds)
+a [std::chrono::duration](https://en.cppreference.com/w/cpp/chrono/duration) (a class template which lets you count with any numeric type and in any time interval imaginable as long as it's seconds),
+or a [Scala duration](https://www.scala-lang.org/api/current/scala/concurrent/duration/Duration.html) (int/long/double ticks + tick unit)
+— create an issue if you have a usage case that would require something other than `TimeSpan` output, or think TimeSpanParser should roll its own.
 * Stable parsing. While still in development, TimeSpanParser is not guaranteed to have identical behavior between versions. Options may change too. In particular, `TimeSpanParserOptions` is evolving. [TODO: a best-practice guide]
 * Literal timespan declarations. Although you can do it easily, TimeSpanParser is not designed for parsing timespan declarations embedded in your code, but rather for parsing user input. You may prefer to use the built-in static methods from TimeSpan if you just want to include a timespan in your code.
