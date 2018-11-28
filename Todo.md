@@ -42,4 +42,5 @@ a [Rust duration](https://github.com/nox/rust-rfcs/blob/master/text/1040-duratio
 a [std::chrono::duration](https://en.cppreference.com/w/cpp/chrono/duration) (a class template which lets you count with any numeric type and in any time interval imaginable as long as it's seconds),
 or a [Scala duration](https://www.scala-lang.org/api/current/scala/concurrent/duration/Duration.html) (int/long/double ticks + tick unit)
 — create an issue if you have a usage case that would require something other than `TimeSpan` output, or think TimeSpanParser should roll its own.
+* TimeSpan operations, e.g. [rounding](https://stackoverflow.com/questions/338658/can-you-round-a-net-timespan-object)
 * Stable parsing. While still in development, TimeSpanParser is not guaranteed to have identical behavior between versions. Options may change too. In particular, `TimeSpanParserOptions` is evolving. [TODO: a best-practice guide]
