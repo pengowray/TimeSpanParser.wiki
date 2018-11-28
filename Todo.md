@@ -43,4 +43,5 @@ a [std::chrono::duration](https://en.cppreference.com/w/cpp/chrono/duration) (a 
 or a [Scala duration](https://www.scala-lang.org/api/current/scala/concurrent/duration/Duration.html) (int/long/double ticks + tick unit)
 — create an issue if you have a usage case that would require something other than `TimeSpan` output, or think TimeSpanParser should roll its own.
 * TimeSpan operations, e.g. [rounding](https://stackoverflow.com/questions/338658/can-you-round-a-net-timespan-object)
+* [Leap second handling](https://developers.redhat.com/blog/2015/06/01/five-different-ways-handle-leap-seconds-ntp/)
 * Stable parsing. While still in development, TimeSpanParser is not guaranteed to have identical behavior between versions. Options may change too. In particular, `TimeSpanParserOptions` is evolving. [TODO: a best-practice guide]
