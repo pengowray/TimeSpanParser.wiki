@@ -28,7 +28,7 @@ PRs welcome for any of these missing features.
 **Blue Sky Features**
 Anything in this list is verging on being out-of-scope for the project.
 
-* Relative time support — e.g. "until next thursday" is not supported and currently no plans to add support. See [nChronic](https://github.com/robertwilczynski/nChronic/) and Microsoft LUIS if you need this now.
+* Relative time support — e.g. "until next thursday" is not supported and currently no plans to add support. See [Pathoschild/NaturalTimeParser](https://github.com/Pathoschild/NaturalTimeParser), [nChronic](https://github.com/robertwilczynski/nChronic/), and Microsoft LUIS if you need this now.
 * Parse languages other than English. e.g. Support for [Humanizer resx](https://github.com/Humanizr/Humanizer/tree/master/src/Humanizer/Properties) and/or [CLDR](http://cldr.unicode.org/translation/)
 * Find TimeSpans within a larger text and return their locations
 * Output anything other than a `TimeSpan`. e.g. integer seconds, 
