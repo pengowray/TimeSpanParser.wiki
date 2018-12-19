@@ -6,7 +6,7 @@
 * NYI: speed and memory optimization. No testing has been done so far.
 * NYI: Perfect backwards compatibility with TimeSpan.Parser. It's pretty close.
 * NYI: parse uncommon SI units/prefixes like decaseconds, kiloseconds, megaseconds, gigaseconds, megadays, etc (Note: already parses milliseconds to picoseconds)
-* NYI: parse numbers as words (e.g. "five minutes", "one second", "an hour", "500 trillion nanoseconds", "half a day") <!-- FutureEnglishDehumanizeWordsTest, FutureWildSeenTests -->
+* NYI: parse numbers written as words (e.g. "five minutes", "one second", "an hour", "500 trillion nanoseconds", "half a day"), <!-- FutureEnglishDehumanizeWordsTest, FutureWildSeenTests --> also "[Chinese numbers](https://github.com/patarapolw/chinesenumber)"
 * NYI: parse [ISO 8601 time interval](https://en.wikipedia.org/wiki/ISO_8601#Time_intervals) support e.g. `P0DT2H30M`
 * NYI: parse key:value pairs, e.g. "`minutes:30, seconds:10`" or "`minutes=30`"
 * NYI: parse number+format "`5:10 [mm:ss]`" 
