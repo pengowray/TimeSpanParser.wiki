@@ -38,7 +38,8 @@ a [moment.duration](http://momentjs.com/docs/#/durations/creating/) (months + mi
 a [NodaTime.](https://nodatime.org/2.4.x/api/NodaTime.Period.html)[Period](https://github.com/nodatime/nodatime/blob/master/src/NodaTime/Period.cs) (4 ints + 6 longs), 
 a [Python timedelta object](https://docs.python.org/3/library/datetime.html#timedelta-objects) (days, seconds, microseconds),
 a [Swift TimeInterval](https://developer.apple.com/documentation/foundation/timeinterval) (seconds in a [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)),
-a [Rust duration](https://github.com/nox/rust-rfcs/blob/master/text/1040-duration-reform.md) (seconds + nanoseconds)
+a [java.time.Duration](https://developer.android.com/reference/java/time/Duration) (seconds + nanoseconds),
+a [Rust duration](https://github.com/nox/rust-rfcs/blob/master/text/1040-duration-reform.md) (seconds + nanoseconds),
 a [std::chrono::duration](https://en.cppreference.com/w/cpp/chrono/duration) (a class template which lets you count with any numeric type and in any time interval imaginable as long as it's seconds),
 or a [Scala duration](https://www.scala-lang.org/api/current/scala/concurrent/duration/Duration.html) (int/long/double ticks + tick unit)
 — create an issue if you have a usage case that would require something other than `TimeSpan` output, or think TimeSpanParser should roll its own.
