@@ -1,3 +1,17 @@
+# Update (now patched by Microsoft)
+
+I have reported this issue to Microsoft, complete with test code, a patch and advice on better ways it could be patched:
+
+* https://github.com/dotnet/coreclr/pull/21077
+
+Microsoft have rewritten my lengthy report and made their own PR, which will be part of .NET Core 3.0
+
+* https://github.com/dotnet/coreclr/pull/21968
+
+***
+
+# Underflow issue
+
 .NET's Built-in `TimeSpan.Parse()` has been causing me grief. I've been testing TimeSpanParser's output against it, only to find my results are fine, while Microsoft's `TimeSpan.Parse()` acts erratically. It's all from numbers that are too small. These are called _overflows_, which is the term I'll use here, even if they really ought to be called _underflows_. 
 
 At first I thought Microsoft was simply rounding up these small numbers, and I had hopes of reverse engineering this mysterious rounding algorithm, as seen in this now-retired to-do list item:
@@ -15,6 +29,11 @@ Some highlights:
 * `TimeSpan.Parse("0:00:00.00000055").Ticks;` // this ought to be 5.5 ticks. Round up or round down? Neither: Microsoft gives us 55 ❌ 
 * `TimeSpan.Parse("0:00:00.00000000");`       // same length as the previous one. Could be exactly equal to`TimeSpan.zero`, but this time you'll get thrown an `OverflowException` 🙄 
 * `TimeSpan.Parse("0:00:00.00000099").Ticks;` // Why does this number in particular throw an `OverflowException`? 🤷
+* Both of these return a TimeSpan of 123456 ticks: 
+```C#
+TimeSpan.Parse("0:00:00.0123456") ==   // ✔️ 123456 ticks
+TimeSpan.Parse("0:00:00.00123456")     // ❌ also 123456 ticks
+```
 
 # See also 
 
