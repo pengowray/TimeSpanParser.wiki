@@ -46,3 +46,4 @@ or a [Scala duration](https://www.scala-lang.org/api/current/scala/concurrent/du
 * TimeSpan operations, e.g. [rounding](https://stackoverflow.com/questions/338658/can-you-round-a-net-timespan-object)
 * [Leap second handling](https://developers.redhat.com/blog/2015/06/01/five-different-ways-handle-leap-seconds-ntp/)
 * Stable parsing. While still in development, TimeSpanParser is not guaranteed to have identical behavior between versions. Options may change too. In particular, `TimeSpanParserOptions` is evolving. [TODO: a best-practice guide]
+* [Extended Date/Time Format](https://www.loc.gov/standards/datetime/) (EDTF) support, if useful
